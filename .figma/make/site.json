@@ -1,0 +1,10 @@
+{
+  "description": "Helps students at Egypt’s Applied Technology Schools discover opportunities, track practical progress, and showcase skills, projects, certificates, and achievements.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

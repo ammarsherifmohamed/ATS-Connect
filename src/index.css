@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans Arabic', sans-serif;
+  --color-ink: #06283d;
+  --color-navy: #0b4560;
+  --color-sea: #126782;
+  --color-current: #168aad;
+  --color-wave: #20a4b8;
+  --color-progress: #48cae4;
+  --color-soft: #90e0ef;
+  --color-foam: #caf0f8;
+  --color-line: #dce9ed;
+  --color-muted: #466375;
+  --color-paper: #f6fafb;
+}
+
+/* Prototype motion: landing reveals, roadmap line, dashboard ring and bars. */
+@keyframes ats-rise {
+  from { opacity: 0.45; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ats-line {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes ats-ring {
+  from { stroke-dasharray: 0 100; }
+}
+
+@layer base {
+  body { @apply bg-white text-ink; }
+  :lang(ar) { font-family: 'IBM Plex Sans Arabic', 'IBM Plex Sans', sans-serif; }
+  button:not(:disabled) { cursor: pointer; }
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
